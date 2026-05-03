@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Quant OS — hard lock to viewport. No document scroll: the shell is one
+ * fixed "CRT canvas" with in-canvas modules only.
+ */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+    background-color: #e6e6e3;
+  }
+
+  body {
+    @apply font-ui text-black;
+  }
+}
+
+/* Film grain: SVG fractal noise tile, multiplied over the beige field */
+.crt-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* Subtle horizontal scanlines — phosphor-era glass without DOM weight */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.055) 0px,
+    rgba(0, 0, 0, 0.055) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+}
+
+/* Blocky scrollbars for in-window streams (neo-brutalist) */
+.brutal-scroll {
+  scrollbar-width: auto;
+  scrollbar-color: #000000 #e8e4d9;
+}
+
+.brutal-scroll::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+.brutal-scroll::-webkit-scrollbar-track {
+  background: #e8e4d9;
+  border: 2px solid #000000;
+}
+
+.brutal-scroll::-webkit-scrollbar-thumb {
+  background: #000000;
+  border: 2px solid #000000;
+  box-shadow: inset 0 0 0 2px #39ff14;
+}
+
+.brutal-scroll--dark {
+  scrollbar-color: #39ff14 #0a0a0a;
+}
+
+.brutal-scroll--dark::-webkit-scrollbar-track {
+  background: #0a0a0a;
+  border: 2px solid #39ff14;
+}
+
+.brutal-scroll--dark::-webkit-scrollbar-thumb {
+  background: #39ff14;
+  border: 2px solid #000000;
+  box-shadow: inset 0 0 0 2px #000000;
+}
+
+.cursor-block {
+  animation: brutal-blink 1s step-end infinite;
+}
+
+@keyframes brutal-blink {
+  50% {
+    opacity: 0;
+  }
+}
